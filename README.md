@@ -29,7 +29,7 @@ This version uses the native **Antigravity CLI** (`agy`) and implements command 
 - **FastAPI / Uvicorn Server**: `main.py` hosts a local REST API endpoint on `localhost:5115` to coordinate tool approvals.
 - **Global PreToolUse Hook**: A global hook configured in `~/.gemini/config/hooks.json` intercepts `run_command` tools and makes a POST call to the FastAPI server.
 - **Interactive Inline Buttons**: When a hook calls back to `main.py`, the user receives an `Approve / Deny` inline keyboard. The hook waits on the HTTP response, and the CLI proceeds only on approval.
-- **Confined Workspace**: All agent files are located in `/home/miniadmin/TG2CLI-for-Antigravity/workspace`. File reads/writes within this directory are auto-approved.
+- **Confined Workspace**: All agent files are located in `/home/<username>/TG2CLI-for-Antigravity/workspace`. File reads/writes within this directory are auto-approved.
 
 ---
 

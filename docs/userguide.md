@@ -123,7 +123,7 @@ Files are saved to the workspace at `uploads/YYYY-MM-DD/` using their original f
 
 ## Working Directory
 
-By default, the agent runs in `/home/miniadmin/TG2CLI-for-Antigravity/workspace/`. This is where files it creates will be placed.
+By default, the agent runs in `/home/<username>/TG2CLI-for-Antigravity/workspace/`. This is where files it creates will be placed.
 
 File read/write tools are confined to the workspace directory. To work on other parts of the system, run commands or copy files relative to the workspace.
 
@@ -151,7 +151,7 @@ journalctl -u tg2cli-antigravity -f
 
 **The bot is not responding**
 - Check if the service is running: `sudo systemctl status tg2cli-antigravity`
-- Check the log for authentication or permission issues: `journalctl -u tg2cli-antigravity -f`. Ensure the `BOT_TOKEN` is correctly set in `/home/miniadmin/TG2CLI-for-Antigravity/.env` and the `agy` tool is authenticated.
+- Check the log for authentication or permission issues: `journalctl -u tg2cli-antigravity -f`. Ensure the `BOT_TOKEN` is correctly set in `/home/<username>/TG2CLI-for-Antigravity/.env` and the `agy` tool is authenticated.
 
 **Approval buttons do not appear**
 - Permission requests apply strictly to shell commands (`run_command`). Safe actions like reading or writing files do not require permission prompts.

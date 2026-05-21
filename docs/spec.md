@@ -9,7 +9,7 @@ TG2CLI for Antigravity is a Telegram bot that provides interactive access to a G
 ## Filesystem Layout
 
 ```
-/home/miniadmin/TG2CLI-for-Antigravity/
+/home/<username>/TG2CLI-for-Antigravity/
 ├── main.py                     # Telegram bot service & FastAPI permission server
 ├── db.py                       # SQLite database helper
 ├── logger.py                   # Rotating logger setup
@@ -44,7 +44,7 @@ When an unapproved user ID contacts the bot, `_handle_rejected()` is called:
 3. **Telegram alert**: sends a Markdown message to every ID in `ALLOWED_USER_IDS` reporting the contact attempt (rate-limited to at most once per 60 seconds per unknown user ID).
 
 ### Sudo Access
-- Since the bot is run by the host user (`miniadmin`), the agent inherits the host user's system privileges.
+- Since the bot is run by the host user (`<username>`), the agent inherits the host user's system privileges.
 - Every command execution tool call (`run_command`) still requires explicit Telegram button approval before it is allowed to run.
 
 ---
@@ -73,10 +73,10 @@ Command gating is implemented using the `PreToolUse` hook protocol supported by 
 
 The bot calls `agy` as an asynchronous subprocess:
 ```bash
-/home/miniadmin/.local/bin/agy -p "<prompt>" [--conversation <id>]
+/home/<username>/.local/bin/agy -p "<prompt>" [--conversation <id>]
 ```
 
-- **CWD**: The subprocess is executed within `/home/miniadmin/TG2CLI-for-Antigravity/workspace/` so that it is isolated from the main bot scripts.
+- **CWD**: The subprocess is executed within `/home/<username>/TG2CLI-for-Antigravity/workspace/` so that it is isolated from the main bot scripts.
 - **Environment**: Environment variables are passed through, propagating the `ANTIGRAVITY_MODEL` override if configured in the environment.
 - **Output Streaming**:
   - `stdout` is captured and streamed back to the Telegram chat. Updates are throttled to a minimum of `600ms` and `30` characters to respect Telegram rate limits.
@@ -90,7 +90,7 @@ The bot calls `agy` as an asynchronous subprocess:
 Because `agy` operates in the workspace directory, multimodal inputs are handled natively via workspace placement:
 
 1. **Upload**: Photos and documents sent to Telegram are downloaded and saved to:
-   `/home/miniadmin/TG2CLI-for-Antigravity/workspace/uploads/YYYY-MM-DD/<filename>`
+   `/home/<username>/TG2CLI-for-Antigravity/workspace/uploads/YYYY-MM-DD/<filename>`
 2. **Context Delivery**: The bot sends a text instruction directing the agent to read the file:
    `"I have uploaded a file in the workspace at uploads/YYYY-MM-DD/<filename>. Please read and process it. Caption: <caption_text>"`
 3. **Execution**: The agent uses its built-in file view or browser tools to inspect the file from the workspace directory.

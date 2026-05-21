@@ -2,7 +2,7 @@
 
 These instructions cover a full installation of TG2CLI for Antigravity on a Linux machine (Ubuntu/Debian).
 
-Throughout this guide, replace `miniadmin` with your actual OS user account.
+Throughout this guide, replace `<username>` with your actual OS user account.
 
 ---
 
@@ -29,19 +29,19 @@ sudo apt update && sudo apt install -y python3 python3-venv python3-pip
 ### 4. Your Telegram user ID
 Only allowed users can interact with the bot:
 1. Message [@userinfobot](https://t.me/userinfobot) on Telegram.
-2. It will reply with your numeric ID (e.g. `8541714969`).
+2. It will reply with your numeric ID (e.g. `123456789`).
 
 ### 5. Antigravity CLI (`agy`)
-Ensure that the `agy` tool is installed in `/home/miniadmin/.local/bin/agy` and is fully authenticated with your Google account credentials.
+Ensure that the `agy` tool is installed in `/home/<username>/.local/bin/agy` and is fully authenticated with your Google account credentials.
 
 ---
 
 ## Installation Steps
 
 ### Step 1 — Verify Project Files
-The project directory should be located at `/home/miniadmin/TG2CLI-for-Antigravity/` and contain:
+The project directory should be located at `/home/<username>/TG2CLI-for-Antigravity/` and contain:
 ```
-/home/miniadmin/TG2CLI-for-Antigravity/
+/home/<username>/TG2CLI-for-Antigravity/
 ├── main.py
 ├── db.py
 ├── logger.py
@@ -62,22 +62,22 @@ The project directory should be located at `/home/miniadmin/TG2CLI-for-Antigravi
 ```
 
 ### Step 2 — Create the Environment File
-Create `/home/miniadmin/TG2CLI-for-Antigravity/.env` and insert your tokens:
+Create `/home/<username>/TG2CLI-for-Antigravity/.env` and insert your tokens:
 ```ini
-BOT_TOKEN=8242192909:AAEPuIhZ2XE5fFT0Psg7ct0V1qPJeHN0KAk
-ALLOWED_USER_IDS=8541714969
+BOT_TOKEN=1234567890:ABCdef...
+ALLOWED_USER_IDS=123456789
 ANTIGRAVITY_MODEL=gemini-3.5-flash
 ```
 
 Secure the `.env` file:
 ```bash
-chmod 600 /home/miniadmin/TG2CLI-for-Antigravity/.env
+chmod 600 /home/<username>/TG2CLI-for-Antigravity/.env
 ```
 
 ### Step 3 — Install Python virtual environment
 Initialize the virtual environment and install the dependencies:
 ```bash
-cd /home/miniadmin/TG2CLI-for-Antigravity
+cd /home/<username>/TG2CLI-for-Antigravity
 python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
 .venv/bin/pip install -r requirements.txt
@@ -93,7 +93,7 @@ The global `PreToolUse` hook configuration must be set in `~/.gemini/config/hook
         "hooks": [
           {
             "type": "command",
-            "command": "/home/miniadmin/TG2CLI-for-Antigravity/hooks/pre_tool_hook.py",
+            "command": "/home/<username>/TG2CLI-for-Antigravity/hooks/pre_tool_hook.py",
             "timeout": 65
           }
         ]
@@ -112,8 +112,8 @@ We run both the bot and the Log Explorer as systemd system-level services.
 ### Step 1 — Copy systemd service units
 Copy the service files to the system configuration directory:
 ```bash
-sudo cp /home/miniadmin/TG2CLI-for-Antigravity/tg2cli-antigravity.service /etc/systemd/system/
-sudo cp /home/miniadmin/TG2CLI-for-Antigravity/logexplorer/tg2cli-web-antigravity.service /etc/systemd/system/
+sudo cp /home/<username>/TG2CLI-for-Antigravity/tg2cli-antigravity.service /etc/systemd/system/
+sudo cp /home/<username>/TG2CLI-for-Antigravity/logexplorer/tg2cli-web-antigravity.service /etc/systemd/system/
 ```
 
 ### Step 2 — Enable and start the services

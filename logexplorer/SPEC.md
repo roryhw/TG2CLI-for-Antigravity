@@ -164,9 +164,9 @@ Line format: `{datetime} {logger} {level} {message}`
 
 Example lines:
 ```
-2026-04-07 21:25:55,327 tg2cli INFO TG2CLI starting — allowed users: {'8541714969'}
+2026-04-07 21:25:55,327 tg2cli INFO TG2CLI starting — allowed users: {'123456789'}
 2026-04-07 21:26:57,433 tg2cli.permissions INFO Approval 2406af2b-...: approved
-2026-04-07 21:45:08,152 tg2cli ERROR Unhandled error processing message for 8541714969: ...
+2026-04-07 21:45:08,152 tg2cli ERROR Unhandled error processing message for 123456789: ...
   Traceback (most recent call last):
     ...
 ```
@@ -265,7 +265,7 @@ Errors include `traceback` field with the full stack trace as a single string.
     "ts": "2026-04-07T21:45:08",
     "logger": "tg2cli",
     "level": "ERROR",
-    "message": "Unhandled error processing message for 8541714969: Separator is not found...",
+    "message": "Unhandled error processing message for 123456789: Separator is not found...",
     "traceback": "Traceback (most recent call last):\n  File ..."
   }
 ]
@@ -306,7 +306,7 @@ All rows from the `users` table:
 ```json
 [
   {
-    "telegram_user_id": "8541714969",
+    "telegram_user_id": "123456789",
     "first_name": "John",
     "last_name": "Doe",
     "username": "johndoe",
