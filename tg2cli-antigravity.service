@@ -1,0 +1,15 @@
+[Unit]
+Description=TG2CLI for Antigravity Telegram Bot
+After=network.target
+
+[Service]
+User=<username>
+Group=<groupname>
+WorkingDirectory=/home/<username>/TG2CLI-for-Antigravity
+EnvironmentFile=/home/<username>/TG2CLI-for-Antigravity/.env
+ExecStart=/home/<username>/TG2CLI-for-Antigravity/.venv/bin/python main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

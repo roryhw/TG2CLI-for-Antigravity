@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "<install-path>/TG2CLI-for-Antigravity/hooks/pre_tool_hook.py",
+            "timeout": 65
+          }
+        ]
+      }
+    ]
+  }
+}

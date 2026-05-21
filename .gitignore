@@ -1,0 +1,19 @@
+# Credentials and Environment
+.env
+
+# Virtual Environment
+.venv/
+
+# Caches and builds
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Databases & local data
+data/
+
+# Workspace local uploads & dynamic directories
+workspace/*
+!workspace/.gitkeep
