@@ -355,7 +355,11 @@ async def process_message(user_id: str, payload):
         env["ANTIGRAVITY_MODEL"] = model_override
 
     # Construct the agy CLI execution command
-    cmd = [str(Path.home() / ".local/bin" / "agy"), "-p", text_prompt]
+    cmd = [
+        str(Path.home() / ".local/bin" / "agy"),
+        "-p", text_prompt,
+        "--log-file", "/dev/stderr"
+    ]
     if session_id:
         cmd += ["--conversation", session_id]
 
